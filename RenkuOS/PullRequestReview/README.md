@@ -13,6 +13,16 @@ RenkuOS/Source. It leaves your branches and working tree alone. It fetches into
 
 **Install:** copy this folder to `~/.claude/skills/renkuos-pr-review`, and then start a new session.
 
+**Updates:** each run starts with `update.sh`, which compares the installed files with this folder
+on GitHub (one API call each for the commit and the file list). When they differ, Claude asks
+whether to install the newer version, and installs it only if you say yes. The old files are saved
+in a temporary folder first, and a local edit counts as a difference. To skip the check, set
+`RENKU_REVIEW_NO_UPDATE=1`. To update without a review, run `update.sh` yourself and then the
+`apply` line it prints.
+
+**Status:** every report opens with one status: 🟢 Merge, 🟡 Needs answers, 🔴 Changes required,
+or ⚪ Not ready for review. The status is the tool's reading, not an approval.
+
 **Use**, from inside your clone:
 
     /renkuos-pr-review 715          review #715
